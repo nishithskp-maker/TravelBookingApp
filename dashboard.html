@@ -1,0 +1,501 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description"
+        content="SKP Travel Admin Dashboard - Manage bookings, approve requests, and view analytics.">
+    <title>Owner Dashboard - SKP Travel</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="icon"
+        href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>✈️</text></svg>">
+</head>
+
+<body>
+    <!-- Loader -->
+    <div class="loader-overlay">
+        <div class="loader"></div>
+    </div>
+
+    <!-- Login Modal -->
+    <div class="modal-overlay" id="loginModal">
+        <div class="modal">
+            <div class="modal-header">
+                <div style="font-size: 3rem; margin-bottom: var(--space-md);">🔐</div>
+                <h2>Admin Login</h2>
+                <p style="color: var(--text-secondary);">Enter your credentials to access the dashboard</p>
+            </div>
+
+            <form id="loginForm">
+                <div class="form-group">
+                    <label class="form-label" for="username">Username</label>
+                    <input type="text" id="username" name="username" class="form-input" placeholder="Enter username"
+                        required>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label" for="password">Password</label>
+                    <input type="password" id="password" name="password" class="form-input" placeholder="Enter password"
+                        required>
+                </div>
+
+                <button type="submit" class="btn btn-primary btn-lg" style="width: 100%;">
+                    Login to Dashboard
+                </button>
+
+                <p
+                    style="text-align: center; margin-top: var(--space-lg); font-size: var(--text-sm); color: var(--text-secondary);">
+                    Demo credentials: admin / admin123
+                </p>
+            </form>
+        </div>
+    </div>
+
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="container">
+            <a href="index.html" class="logo">
+                <div class="logo-icon">✈️</div>
+                <span>SKP Travel</span>
+            </a>
+
+            <div class="nav-links">
+                <a href="index.html">Home</a>
+                <a href="book.html">Book Now</a>
+                <a href="ai-assistant.html">AI Assistant</a>
+                <a href="dashboard.html" class="active">Dashboard</a>
+                <a href="contact.html">Contact</a>
+            </div>
+
+            <div class="nav-actions">
+                <button class="theme-toggle" aria-label="Toggle dark mode"></button>
+                <button class="btn btn-secondary btn-sm" id="logoutBtn" style="display: none;">
+                    Logout
+                </button>
+            </div>
+
+            <button class="mobile-menu-btn" aria-label="Toggle menu">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+        </div>
+    </nav>
+
+    <!-- Dashboard Content -->
+    <main style="padding-top: 100px; min-height: 100vh; display: none;" id="dashboardContent">
+        <div class="container">
+            <!-- Header -->
+            <div
+                style="display: flex; align-items: center; justify-content: space-between; margin-bottom: var(--space-2xl); flex-wrap: wrap; gap: var(--space-md);">
+                <div>
+                    <h1>Owner Dashboard</h1>
+                    <p style="margin: 0;">Welcome back! Here's your booking overview.</p>
+                </div>
+                <div class="sync-status">
+                    <div class="sync-dot"></div>
+                    <span>Google Sheets Synced</span>
+                </div>
+            </div>
+
+            <!-- Stats Cards -->
+            <div class="dashboard-grid" id="statsGrid">
+                <div class="stat-card">
+                    <div class="stat-icon total">📊</div>
+                    <div class="stat-content">
+                        <h3 id="totalBookings">0</h3>
+                        <p>Total Bookings</p>
+                    </div>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-icon pending">⏳</div>
+                    <div class="stat-content">
+                        <h3 id="pendingBookings">0</h3>
+                        <p>Pending Requests</p>
+                    </div>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-icon confirmed">✅</div>
+                    <div class="stat-content">
+                        <h3 id="confirmedBookings">0</h3>
+                        <p>Confirmed Trips</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Action Buttons -->
+            <div style="display: flex; gap: var(--space-md); margin-bottom: var(--space-xl); flex-wrap: wrap;">
+                <button class="btn btn-primary" onclick="addSampleBooking()">
+                    <span>➕</span> Add Sample Booking
+                </button>
+                <button class="btn btn-secondary" onclick="refreshData()">
+                    <span>🔄</span> Refresh Data
+                </button>
+                <button class="btn btn-secondary" onclick="exportData()">
+                    <span>📥</span> Export to CSV
+                </button>
+            </div>
+
+            <!-- Bookings Table -->
+            <div class="table-container">
+                <div class="table-header">
+                    <h3>📋 Booking Requests</h3>
+                    <select class="form-select" style="width: auto;" id="statusFilter">
+                        <option value="all">All Status</option>
+                        <option value="pending">Pending</option>
+                        <option value="confirmed">Confirmed</option>
+                        <option value="rejected">Rejected</option>
+                    </select>
+                </div>
+
+                <div style="overflow-x: auto;">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Booking ID</th>
+                                <th>Name</th>
+                                <th>Contact</th>
+                                <th>Location</th>
+                                <th>Travel Date</th>
+                                <th>Status</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="bookingsTableBody">
+                            <!-- Booking rows will be inserted here -->
+                        </tbody>
+                    </table>
+                </div>
+
+                <div id="emptyState" style="text-align: center; padding: var(--space-3xl); display: none;">
+                    <div style="font-size: 4rem; margin-bottom: var(--space-md);">📭</div>
+                    <h3>No Bookings Yet</h3>
+                    <p style="margin-bottom: var(--space-lg);">Booking requests will appear here once customers submit
+                        them.</p>
+                    <button class="btn btn-primary" onclick="addSampleBooking()">
+                        Add Sample Booking
+                    </button>
+                </div>
+            </div>
+
+            <!-- WhatsApp Message Templates -->
+            <div class="card" style="margin-top: var(--space-2xl);">
+                <h3 style="margin-bottom: var(--space-lg);">💬 WhatsApp Message Templates</h3>
+                <div class="grid" style="grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));">
+                    <div class="whatsapp-preview" style="flex: 1;">
+                        <h5 style="color: white; margin-bottom: var(--space-md);">Confirmation Message</h5>
+                        <div class="whatsapp-message">
+                            Welcome to SKP Travel ✈️<br><br>
+                            Dear [Customer Name],<br><br>
+                            Your booking has been confirmed! 🎉<br><br>
+                            📅 Date: [Date]<br>
+                            📍 Location: [Destination]<br><br>
+                            Booking ID: [ID]
+                            <span>Sent</span>
+                        </div>
+                    </div>
+
+                    <div class="whatsapp-preview" style="flex: 1; background: #4a4a4a;">
+                        <h5 style="color: white; margin-bottom: var(--space-md);">Rejection Message</h5>
+                        <div class="whatsapp-message" style="background: #fecaca;">
+                            SKP Travel Update<br><br>
+                            Dear [Customer Name],<br><br>
+                            Unfortunately, your requested date is no longer available.<br><br>
+                            Please visit our website to book an alternative date.<br><br>
+                            We apologize for the inconvenience.
+                            <span>Sent</span>
+                        </div>
+                    </div>
+                </div>
+
+                <p style="margin-top: var(--space-lg); font-size: var(--text-sm); color: var(--text-secondary);">
+                    <strong>Owner WhatsApp:</strong> +91 98765 43210 | Messages are sent automatically when status is
+                    updated.
+                </p>
+            </div>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer" style="margin-top: var(--space-3xl);">
+        <div class="container">
+            <div class="footer-bottom">
+                <p>&copy; 2026 SKP Travel. All rights reserved.</p>
+                <div class="social-links">
+                    <a href="#" aria-label="Facebook">📘</a>
+                    <a href="#" aria-label="Instagram">📸</a>
+                    <a href="#" aria-label="Twitter">🐦</a>
+                    <a href="#" aria-label="WhatsApp">💬</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script src="utils.js"></script>
+    <script>
+        // Dashboard State
+        let isLoggedIn = false;
+        let currentFilter = 'all';
+
+        // DOM Elements
+        const loginModal = document.getElementById('loginModal');
+        const dashboardContent = document.getElementById('dashboardContent');
+        const loginForm = document.getElementById('loginForm');
+        const logoutBtn = document.getElementById('logoutBtn');
+        const bookingsTableBody = document.getElementById('bookingsTableBody');
+        const emptyState = document.getElementById('emptyState');
+        const statusFilter = document.getElementById('statusFilter');
+
+        // Check login status
+        function checkAuth() {
+            isLoggedIn = SKP.Storage.get('isLoggedIn', false);
+            if (isLoggedIn) {
+                showDashboard();
+            } else {
+                showLogin();
+            }
+        }
+
+        // Show login modal
+        function showLogin() {
+            loginModal.classList.add('active');
+            dashboardContent.style.display = 'none';
+            logoutBtn.style.display = 'none';
+        }
+
+        // Show dashboard
+        function showDashboard() {
+            loginModal.classList.remove('active');
+            dashboardContent.style.display = 'block';
+            logoutBtn.style.display = 'block';
+            loadDashboardData();
+        }
+
+        // Login handler
+        loginForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+
+            const username = document.getElementById('username').value;
+            const password = document.getElementById('password').value;
+
+            // Demo credentials check
+            if (username === 'admin' && password === 'admin123') {
+                SKP.Storage.set('isLoggedIn', true);
+                isLoggedIn = true;
+                showDashboard();
+                SKP.Toast.success('Welcome!', 'You have successfully logged in.');
+            } else {
+                SKP.Toast.error('Login Failed', 'Invalid username or password.');
+            }
+        });
+
+        // Logout handler
+        logoutBtn.addEventListener('click', () => {
+            SKP.Storage.set('isLoggedIn', false);
+            isLoggedIn = false;
+            showLogin();
+            SKP.Toast.success('Logged Out', 'You have been logged out successfully.');
+        });
+
+        // Load dashboard data
+        function loadDashboardData() {
+            const stats = SKP.BookingManager.getStats();
+
+            // Update stats
+            document.getElementById('totalBookings').textContent = stats.total;
+            document.getElementById('pendingBookings').textContent = stats.pending;
+            document.getElementById('confirmedBookings').textContent = stats.confirmed;
+
+            // Load bookings table
+            renderBookingsTable();
+        }
+
+        // Render bookings table
+        function renderBookingsTable() {
+            let bookings = SKP.BookingManager.getAll();
+
+            // Apply filter
+            if (currentFilter !== 'all') {
+                bookings = bookings.filter(b => b.status === currentFilter);
+            }
+
+            // Sort by date (newest first)
+            bookings.sort((a, b) => new Date(b.createdAt) - new Date(a.createdAt));
+
+            if (bookings.length === 0) {
+                bookingsTableBody.innerHTML = '';
+                emptyState.style.display = 'block';
+                return;
+            }
+
+            emptyState.style.display = 'none';
+
+            bookingsTableBody.innerHTML = bookings.map(booking => `
+        <tr>
+          <td><strong>${booking.id}</strong></td>
+          <td>${booking.name}</td>
+          <td>
+            <div>${booking.phone}</div>
+            <div style="font-size: var(--text-sm); color: var(--text-secondary);">${booking.email}</div>
+          </td>
+          <td>${capitalizeFirst(booking.location)}</td>
+          <td>${SKP.CalendarUtils.formatDate(booking.date)}</td>
+          <td>
+            <span class="status-badge ${booking.status}">
+              ${getStatusIcon(booking.status)} ${capitalizeFirst(booking.status)}
+            </span>
+          </td>
+          <td>
+            <div class="action-buttons">
+              ${booking.status === 'pending' ? `
+                <button class="btn btn-success btn-sm" onclick="updateBookingStatus('${booking.id}', 'confirmed')">
+                  ✓ Accept
+                </button>
+                <button class="btn btn-danger btn-sm" onclick="updateBookingStatus('${booking.id}', 'rejected')">
+                  ✕ Reject
+                </button>
+              ` : `
+                <button class="btn btn-secondary btn-sm" onclick="sendWhatsApp('${booking.id}')">
+                  💬 WhatsApp
+                </button>
+              `}
+            </div>
+          </td>
+        </tr>
+      `).join('');
+        }
+
+        // Update booking status
+        function updateBookingStatus(id, status) {
+            const updated = SKP.BookingManager.updateStatus(id, status);
+
+            if (updated) {
+                loadDashboardData();
+
+                const statusText = status === 'confirmed' ? 'confirmed' : 'rejected';
+                SKP.Toast.success('Status Updated', `Booking ${id} has been ${statusText}.`);
+
+                // Offer to send WhatsApp
+                if (confirm(`Would you like to notify the customer via WhatsApp?`)) {
+                    sendWhatsApp(id);
+                }
+            }
+        }
+
+        // Send WhatsApp message
+        function sendWhatsApp(id) {
+            const bookings = SKP.BookingManager.getAll();
+            const booking = bookings.find(b => b.id === id);
+
+            if (booking) {
+                let message;
+                if (booking.status === 'confirmed') {
+                    message = encodeURIComponent(`Welcome to SKP Travel ✈️
+
+Dear ${booking.name},
+
+Your booking has been confirmed! 🎉
+
+📅 Date: ${SKP.CalendarUtils.formatDate(booking.date)}
+📍 Location: ${capitalizeFirst(booking.location)}
+
+Booking ID: ${booking.id}
+
+Thank you for choosing SKP Travel!`);
+                } else if (booking.status === 'rejected') {
+                    message = encodeURIComponent(`SKP Travel Update
+
+Dear ${booking.name},
+
+Unfortunately, your requested date (${SKP.CalendarUtils.formatDate(booking.date)}) for ${capitalizeFirst(booking.location)} is no longer available.
+
+Please visit our website to book an alternative date.
+
+We apologize for the inconvenience.`);
+                }
+
+                window.open(`https://wa.me/${booking.whatsapp.replace(/[^0-9]/g, '')}?text=${message}`, '_blank');
+            }
+        }
+
+        // Add sample booking
+        function addSampleBooking() {
+            const locations = ['goa', 'kerala', 'kashmir', 'rajasthan', 'himachal'];
+            const names = ['Rahul Sharma', 'Priya Patel', 'Amit Kumar', 'Neha Singh', 'Vikram Joshi'];
+
+            const randomDate = new Date();
+            randomDate.setDate(randomDate.getDate() + Math.floor(Math.random() * 30) + 5);
+
+            const booking = {
+                name: names[Math.floor(Math.random() * names.length)],
+                phone: '+91 ' + Math.floor(9000000000 + Math.random() * 1000000000),
+                whatsapp: '+91 ' + Math.floor(9000000000 + Math.random() * 1000000000),
+                email: 'customer' + Math.floor(Math.random() * 1000) + '@email.com',
+                location: locations[Math.floor(Math.random() * locations.length)],
+                date: SKP.CalendarUtils.toISODateString(randomDate),
+                message: 'Sample booking for testing'
+            };
+
+            SKP.BookingManager.add(booking);
+            loadDashboardData();
+            SKP.Toast.success('Sample Added', 'A new sample booking has been added.');
+        }
+
+        // Refresh data
+        function refreshData() {
+            loadDashboardData();
+            SKP.Toast.success('Data Refreshed', 'Dashboard data has been refreshed.');
+        }
+
+        // Export to CSV
+        function exportData() {
+            const bookings = SKP.BookingManager.getAll();
+
+            if (bookings.length === 0) {
+                SKP.Toast.warning('No Data', 'There are no bookings to export.');
+                return;
+            }
+
+            const headers = ['ID', 'Name', 'Phone', 'WhatsApp', 'Email', 'Location', 'Date', 'Status', 'Created'];
+            const rows = bookings.map(b => [
+                b.id, b.name, b.phone, b.whatsapp, b.email,
+                b.location, b.date, b.status, b.createdAt
+            ]);
+
+            const csv = [headers.join(','), ...rows.map(r => r.join(','))].join('\n');
+            const blob = new Blob([csv], { type: 'text/csv' });
+            const url = URL.createObjectURL(blob);
+
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = `skp_travel_bookings_${new Date().toISOString().split('T')[0]}.csv`;
+            a.click();
+
+            SKP.Toast.success('Export Complete', 'Bookings have been exported to CSV.');
+        }
+
+        // Helper functions
+        function capitalizeFirst(str) {
+            return str.charAt(0).toUpperCase() + str.slice(1);
+        }
+
+        function getStatusIcon(status) {
+            const icons = { pending: '⏳', confirmed: '✅', rejected: '❌' };
+            return icons[status] || '';
+        }
+
+        // Filter change
+        statusFilter.addEventListener('change', (e) => {
+            currentFilter = e.target.value;
+            renderBookingsTable();
+        });
+
+        // Initialize
+        checkAuth();
+    </script>
+</body>
+
+</html>

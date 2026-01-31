@@ -1,0 +1,531 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description"
+    content="SKP Travel - AI-powered travel booking platform. Check availability, book travel dates, and get instant assistance.">
+  <meta name="keywords" content="travel booking, AI travel assistant, SKP Travel, vacation booking">
+  <title>SKP Travel - Smart Travel Booking Made Easy with AI</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap"
+    rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+  <!-- Navigation -->
+  <nav class="navbar" id="navbar">
+    <div class="container nav-container">
+      <a href="#" class="logo" data-page="home">
+        <span class="logo-icon">✈️</span>
+        <span class="logo-text">SKP Travel</span>
+      </a>
+      <button class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Toggle menu">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+      <ul class="nav-links" id="navLinks">
+        <li><a href="#" class="nav-link active" data-page="home">Home</a></li>
+        <li><a href="#" class="nav-link" data-page="book">Book Now</a></li>
+        <li><a href="#" class="nav-link" data-page="ai">AI Assistant</a></li>
+        <li><a href="#" class="nav-link" data-page="admin">Dashboard</a></li>
+        <li><a href="#" class="nav-link" data-page="contact">Contact</a></li>
+      </ul>
+      <button class="theme-toggle" id="themeToggle" aria-label="Toggle dark mode">
+        <span class="sun-icon">☀️</span>
+        <span class="moon-icon">🌙</span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- Toast Container -->
+  <div class="toast-container" id="toastContainer"></div>
+
+  <!-- Main Content -->
+  <main class="main-content" id="mainContent">
+    <!-- Home Page -->
+    <section class="page active" id="homePage">
+      <!-- Hero Section -->
+      <section class="hero">
+        <div class="hero-bg"></div>
+        <div class="container hero-content">
+          <div class="hero-text">
+            <h1 class="hero-title">
+              Smart Travel Booking
+              <span class="gradient-text">Made Easy with AI</span>
+            </h1>
+            <p class="hero-subtitle">
+              Experience seamless travel planning with our AI-powered platform.
+              Check availability instantly, book with confidence, and get 24/7 support.
+            </p>
+            <div class="hero-buttons">
+              <button class="btn btn-primary btn-lg" data-page="book">
+                <span>Check Availability</span>
+                <span class="btn-icon">📅</span>
+              </button>
+              <button class="btn btn-secondary btn-lg" data-page="book">
+                <span>Book Now</span>
+                <span class="btn-icon">→</span>
+              </button>
+            </div>
+            <div class="hero-stats">
+              <div class="stat-item">
+                <span class="stat-number">1000+</span>
+                <span class="stat-label">Happy Travelers</span>
+              </div>
+              <div class="stat-item">
+                <span class="stat-number">50+</span>
+                <span class="stat-label">Destinations</span>
+              </div>
+              <div class="stat-item">
+                <span class="stat-number">24/7</span>
+                <span class="stat-label">AI Support</span>
+              </div>
+            </div>
+          </div>
+          <div class="hero-visual">
+            <div class="floating-card card-1">
+              <span class="card-icon">🌴</span>
+              <span>Beach Resort</span>
+            </div>
+            <div class="floating-card card-2">
+              <span class="card-icon">🏔️</span>
+              <span>Mountain Trek</span>
+            </div>
+            <div class="floating-card card-3">
+              <span class="card-icon">🏛️</span>
+              <span>Heritage Tour</span>
+            </div>
+            <div class="hero-globe">🌍</div>
+          </div>
+        </div>
+        <div class="hero-wave">
+          <svg viewBox="0 0 1440 120" preserveAspectRatio="none">
+            <path d="M0,60 C240,120 480,0 720,60 C960,120 1200,0 1440,60 L1440,120 L0,120 Z"></path>
+          </svg>
+        </div>
+      </section>
+
+      <!-- Features Section -->
+      <section class="features">
+        <div class="container">
+          <div class="section-header">
+            <span class="section-badge">Why Choose Us</span>
+            <h2 class="section-title">Powerful Features for Seamless Travel</h2>
+            <p class="section-subtitle">Everything you need for the perfect trip, powered by cutting-edge technology</p>
+          </div>
+          <div class="features-grid">
+            <div class="feature-card">
+              <div class="feature-icon">🤖</div>
+              <h3>AI-Powered Assistance</h3>
+              <p>Get instant answers about availability, pricing, and travel recommendations from our intelligent
+                chatbot.</p>
+            </div>
+            <div class="feature-card">
+              <div class="feature-icon">📅</div>
+              <h3>Smart Calendar Booking</h3>
+              <p>Visual calendar showing real-time availability. Pick your dates and book instantly.</p>
+            </div>
+            <div class="feature-card">
+              <div class="feature-icon">💬</div>
+              <h3>WhatsApp Automation</h3>
+              <p>Receive instant confirmations and updates directly on WhatsApp. Stay connected always.</p>
+            </div>
+            <div class="feature-card">
+              <div class="feature-icon">✅</div>
+              <h3>Owner Approval System</h3>
+              <p>Transparent booking process with quick owner approval and secure payment handling.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Integration Section -->
+      <section class="integrations">
+        <div class="container">
+          <div class="integration-card whatsapp-card">
+            <div class="integration-icon">💬</div>
+            <div class="integration-content">
+              <h3>WhatsApp Integration</h3>
+              <div class="message-preview">
+                <div class="message">Welcome to SKP Travel ✈️</div>
+                <div class="message">Your date is booked successfully! 🎉</div>
+              </div>
+              <p class="owner-contact">
+                <span>📞</span>
+                <span>Owner: +91 98765 43210</span>
+              </p>
+            </div>
+          </div>
+          <div class="integration-card sheets-card">
+            <div class="integration-icon">📊</div>
+            <div class="integration-content">
+              <h3>Google Sheets Integration</h3>
+              <div class="sync-status">
+                <span class="status-dot"></span>
+                <span>Connected & Syncing</span>
+              </div>
+              <p>All booking data stored securely in Google Sheets</p>
+            </div>
+          </div>
+        </div>
+      </section>
+    </section>
+
+    <!-- Book Now Page -->
+    <section class="page" id="bookPage">
+      <div class="container page-container">
+        <div class="section-header">
+          <span class="section-badge">Book Your Trip</span>
+          <h2 class="section-title">Select Your Travel Date</h2>
+          <p class="section-subtitle">Choose an available date and fill in your details</p>
+        </div>
+        <div class="booking-layout">
+          <div class="calendar-section">
+            <div class="calendar-card">
+              <div class="calendar-header">
+                <button class="calendar-nav" id="prevMonth">←</button>
+                <h3 class="calendar-month" id="calendarMonth">January 2026</h3>
+                <button class="calendar-nav" id="nextMonth">→</button>
+              </div>
+              <div class="calendar-weekdays">
+                <span>Sun</span>
+                <span>Mon</span>
+                <span>Tue</span>
+                <span>Wed</span>
+                <span>Thu</span>
+                <span>Fri</span>
+                <span>Sat</span>
+              </div>
+              <div class="calendar-days" id="calendarDays"></div>
+              <div class="calendar-legend">
+                <div class="legend-item">
+                  <span class="legend-dot available"></span>
+                  <span>Available</span>
+                </div>
+                <div class="legend-item">
+                  <span class="legend-dot booked"></span>
+                  <span>Booked</span>
+                </div>
+                <div class="legend-item">
+                  <span class="legend-dot selected"></span>
+                  <span>Selected</span>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="form-section">
+            <div class="booking-form-card">
+              <h3>Booking Details</h3>
+              <form id="bookingForm" class="booking-form">
+                <div class="form-group">
+                  <label for="fullName">Full Name *</label>
+                  <input type="text" id="fullName" name="fullName" required placeholder="Enter your full name">
+                </div>
+                <div class="form-row">
+                  <div class="form-group">
+                    <label for="phone">Phone Number *</label>
+                    <input type="tel" id="phone" name="phone" required placeholder="+91 98765 43210">
+                  </div>
+                  <div class="form-group">
+                    <label for="whatsapp">WhatsApp Number *</label>
+                    <input type="tel" id="whatsapp" name="whatsapp" required placeholder="+91 98765 43210">
+                  </div>
+                </div>
+                <div class="form-group">
+                  <label for="email">Email Address *</label>
+                  <input type="email" id="email" name="email" required placeholder="your@email.com">
+                </div>
+                <div class="form-group">
+                  <label for="location">Preferred Travel Location *</label>
+                  <select id="location" name="location" required>
+                    <option value="">Select a destination</option>
+                    <option value="goa">Goa - Beach Paradise</option>
+                    <option value="manali">Manali - Mountain Retreat</option>
+                    <option value="jaipur">Jaipur - Heritage City</option>
+                    <option value="kerala">Kerala - Backwaters</option>
+                    <option value="ladakh">Ladakh - Adventure</option>
+                    <option value="andaman">Andaman - Island Escape</option>
+                  </select>
+                </div>
+                <div class="form-group">
+                  <label for="selectedDate">Selected Travel Date *</label>
+                  <input type="text" id="selectedDate" name="selectedDate" readonly placeholder="Select from calendar"
+                    required>
+                </div>
+                <button type="submit" class="btn btn-primary btn-block">
+                  <span class="btn-loader"></span>
+                  <span>Request Booking</span>
+                </button>
+              </form>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- AI Assistant Page -->
+    <section class="page" id="aiPage">
+      <div class="container page-container">
+        <div class="section-header">
+          <span class="section-badge">AI Powered</span>
+          <h2 class="section-title">Chat with Our AI Assistant</h2>
+          <p class="section-subtitle">Get instant answers about availability, pricing, and travel guidance</p>
+        </div>
+        <div class="chat-container">
+          <div class="chat-window">
+            <div class="chat-header">
+              <div class="chat-avatar">🤖</div>
+              <div class="chat-info">
+                <span class="chat-name">SKP Travel Bot</span>
+                <span class="chat-status">Online</span>
+              </div>
+            </div>
+            <div class="chat-messages" id="chatMessages">
+              <div class="message bot">
+                <div class="message-avatar">🤖</div>
+                <div class="message-content">
+                  <p>Hello! 👋 Welcome to SKP Travel. I'm your AI assistant. How can I help you today?</p>
+                  <span class="message-time">Just now</span>
+                </div>
+              </div>
+            </div>
+            <div class="chat-suggestions" id="chatSuggestions">
+              <button class="suggestion-chip" data-query="What dates are available?">📅 Available Dates</button>
+              <button class="suggestion-chip" data-query="What are your travel destinations?">🌍 Destinations</button>
+              <button class="suggestion-chip" data-query="What are the prices?">💰 Pricing Info</button>
+              <button class="suggestion-chip" data-query="How do I book?">📝 How to Book</button>
+            </div>
+            <form class="chat-input-form" id="chatForm">
+              <input type="text" id="chatInput" placeholder="Type your message..." autocomplete="off">
+              <button type="submit" class="chat-send-btn">
+                <span>Send</span>
+              </button>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Admin Dashboard Page -->
+    <section class="page" id="adminPage">
+      <div class="container page-container">
+        <!-- Login Section -->
+        <div class="admin-login" id="adminLogin">
+          <div class="login-card">
+            <div class="login-header">
+              <span class="login-icon">🔐</span>
+              <h2>Owner Dashboard</h2>
+              <p>Enter credentials to manage bookings</p>
+            </div>
+            <form id="loginForm" class="login-form">
+              <div class="form-group">
+                <label for="username">Username</label>
+                <input type="text" id="username" name="username" placeholder="Enter username" required>
+              </div>
+              <div class="form-group">
+                <label for="password">Password</label>
+                <input type="password" id="password" name="password" placeholder="Enter password" required>
+              </div>
+              <button type="submit" class="btn btn-primary btn-block">Login</button>
+              <p class="demo-hint">Demo: admin / admin123</p>
+            </form>
+          </div>
+        </div>
+
+        <!-- Dashboard Section -->
+        <div class="admin-dashboard hidden" id="adminDashboard">
+          <div class="dashboard-header">
+            <h2>Welcome, Admin</h2>
+            <button class="btn btn-secondary" id="logoutBtn">Logout</button>
+          </div>
+
+          <!-- Stats Cards -->
+          <div class="stats-grid">
+            <div class="stats-card">
+              <div class="stats-icon blue">📊</div>
+              <div class="stats-info">
+                <span class="stats-number" id="totalBookings">0</span>
+                <span class="stats-label">Total Bookings</span>
+              </div>
+            </div>
+            <div class="stats-card">
+              <div class="stats-icon orange">⏳</div>
+              <div class="stats-info">
+                <span class="stats-number" id="pendingRequests">0</span>
+                <span class="stats-label">Pending Requests</span>
+              </div>
+            </div>
+            <div class="stats-card">
+              <div class="stats-icon green">✅</div>
+              <div class="stats-info">
+                <span class="stats-number" id="confirmedTrips">0</span>
+                <span class="stats-label">Confirmed Trips</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Bookings Table -->
+          <div class="bookings-table-card">
+            <div class="table-header">
+              <h3>Booking Requests</h3>
+              <div class="table-filters">
+                <select id="statusFilter">
+                  <option value="all">All Status</option>
+                  <option value="pending">Pending</option>
+                  <option value="confirmed">Confirmed</option>
+                  <option value="rejected">Rejected</option>
+                </select>
+              </div>
+            </div>
+            <div class="table-wrapper">
+              <table class="bookings-table" id="bookingsTable">
+                <thead>
+                  <tr>
+                    <th>Name</th>
+                    <th>Contact</th>
+                    <th>Destination</th>
+                    <th>Date</th>
+                    <th>Status</th>
+                    <th>Actions</th>
+                  </tr>
+                </thead>
+                <tbody id="bookingsTableBody">
+                  <!-- Populated by JS -->
+                </tbody>
+              </table>
+            </div>
+            <div class="empty-state hidden" id="emptyState">
+              <span class="empty-icon">📋</span>
+              <p>No booking requests yet</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact Page -->
+    <section class="page" id="contactPage">
+      <div class="container page-container">
+        <div class="section-header">
+          <span class="section-badge">Get in Touch</span>
+          <h2 class="section-title">Contact Us</h2>
+          <p class="section-subtitle">We'd love to hear from you. Reach out anytime!</p>
+        </div>
+        <div class="contact-layout">
+          <div class="contact-info-section">
+            <div class="contact-card">
+              <div class="contact-icon">📞</div>
+              <h3>Call Us</h3>
+              <a href="tel:+919876543210" class="contact-link">+91 98765 43210</a>
+              <p>Mon-Sat, 9AM - 8PM</p>
+            </div>
+            <div class="contact-card">
+              <div class="contact-icon">💬</div>
+              <h3>WhatsApp</h3>
+              <a href="https://wa.me/919876543210" target="_blank" class="contact-link whatsapp-btn">
+                Chat on WhatsApp
+              </a>
+              <p>Quick responses guaranteed</p>
+            </div>
+            <div class="contact-card">
+              <div class="contact-icon">✉️</div>
+              <h3>Email Us</h3>
+              <a href="mailto:support@skptravel.com" class="contact-link">support@skptravel.com</a>
+              <p>We reply within 24 hours</p>
+            </div>
+          </div>
+          <div class="contact-form-section">
+            <div class="contact-form-card">
+              <h3>Send us a Message</h3>
+              <form id="contactForm" class="contact-form">
+                <div class="form-group">
+                  <label for="contactName">Your Name *</label>
+                  <input type="text" id="contactName" name="name" required placeholder="Enter your name">
+                </div>
+                <div class="form-group">
+                  <label for="contactEmail">Email Address *</label>
+                  <input type="email" id="contactEmail" name="email" required placeholder="your@email.com">
+                </div>
+                <div class="form-group">
+                  <label for="contactSubject">Subject *</label>
+                  <input type="text" id="contactSubject" name="subject" required placeholder="How can we help?">
+                </div>
+                <div class="form-group">
+                  <label for="contactMessage">Message *</label>
+                  <textarea id="contactMessage" name="message" rows="4" required
+                    placeholder="Your message..."></textarea>
+                </div>
+                <button type="submit" class="btn btn-primary btn-block">Send Message</button>
+              </form>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a href="#" class="logo" data-page="home">
+            <span class="logo-icon">✈️</span>
+            <span class="logo-text">SKP Travel</span>
+          </a>
+          <p>Your trusted partner for memorable travel experiences. AI-powered booking made simple.</p>
+          <div class="social-links">
+            <a href="#" aria-label="Facebook">📘</a>
+            <a href="#" aria-label="Instagram">📸</a>
+            <a href="#" aria-label="Twitter">🐦</a>
+            <a href="#" aria-label="YouTube">▶️</a>
+          </div>
+        </div>
+        <div class="footer-links">
+          <h4>Quick Links</h4>
+          <ul>
+            <li><a href="#" data-page="home">Home</a></li>
+            <li><a href="#" data-page="book">Book Now</a></li>
+            <li><a href="#" data-page="ai">AI Assistant</a></li>
+            <li><a href="#" data-page="contact">Contact</a></li>
+          </ul>
+        </div>
+        <div class="footer-links">
+          <h4>Destinations</h4>
+          <ul>
+            <li><a href="#">Goa</a></li>
+            <li><a href="#">Manali</a></li>
+            <li><a href="#">Kerala</a></li>
+            <li><a href="#">Ladakh</a></li>
+          </ul>
+        </div>
+        <div class="footer-contact">
+          <h4>Contact Info</h4>
+          <p>📍 123 Travel Street, Mumbai, India</p>
+          <p>📞 +91 98765 43210</p>
+          <p>✉️ support@skptravel.com</p>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>&copy; 2026 SKP Travel. All rights reserved.</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Loading Overlay -->
+  <div class="loading-overlay" id="loadingOverlay">
+    <div class="loader">
+      <span class="loader-icon">✈️</span>
+      <span class="loader-text">Loading...</span>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+
+</html>

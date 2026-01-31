@@ -1,0 +1,337 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description"
+        content="Contact SKP Travel for travel inquiries, bookings, and support. Reach us via phone, WhatsApp, or email.">
+    <title>Contact Us - SKP Travel</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="icon"
+        href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>✈️</text></svg>">
+</head>
+
+<body>
+    <!-- Loader -->
+    <div class="loader-overlay">
+        <div class="loader"></div>
+    </div>
+
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="container">
+            <a href="index.html" class="logo">
+                <div class="logo-icon">✈️</div>
+                <span>SKP Travel</span>
+            </a>
+
+            <div class="nav-links">
+                <a href="index.html">Home</a>
+                <a href="book.html">Book Now</a>
+                <a href="ai-assistant.html">AI Assistant</a>
+                <a href="dashboard.html">Dashboard</a>
+                <a href="contact.html" class="active">Contact</a>
+            </div>
+
+            <div class="nav-actions">
+                <button class="theme-toggle" aria-label="Toggle dark mode"></button>
+            </div>
+
+            <button class="mobile-menu-btn" aria-label="Toggle menu">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main style="padding-top: 100px; min-height: 100vh;">
+        <div class="container">
+            <!-- Page Header -->
+            <div class="section-header" style="margin-bottom: var(--space-3xl);">
+                <h1>Get in <span class="text-gradient">Touch</span></h1>
+                <p>Have questions? We're here to help! Reach out to us through any of the channels below.</p>
+            </div>
+
+            <div class="grid"
+                style="grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: var(--space-2xl); align-items: start;">
+
+                <!-- Contact Form -->
+                <div class="card" style="padding: var(--space-2xl);">
+                    <h3 style="margin-bottom: var(--space-xl);">📩 Send Us a Message</h3>
+
+                    <form id="contactForm">
+                        <div class="form-group">
+                            <label class="form-label" for="name">Your Name *</label>
+                            <input type="text" id="name" name="name" class="form-input" placeholder="Enter your name"
+                                required>
+                            <span class="form-error"></span>
+                        </div>
+
+                        <div class="form-group">
+                            <label class="form-label" for="email">Email Address *</label>
+                            <input type="email" id="email" name="email" class="form-input" placeholder="your@email.com"
+                                required>
+                            <span class="form-error"></span>
+                        </div>
+
+                        <div class="form-group">
+                            <label class="form-label" for="phone">Phone Number</label>
+                            <input type="tel" id="phone" name="phone" class="form-input" placeholder="+91 98765 43210">
+                        </div>
+
+                        <div class="form-group">
+                            <label class="form-label" for="subject">Subject *</label>
+                            <select id="subject" name="subject" class="form-select" required>
+                                <option value="">Select a subject</option>
+                                <option value="booking">Booking Inquiry</option>
+                                <option value="package">Package Information</option>
+                                <option value="support">Customer Support</option>
+                                <option value="feedback">Feedback</option>
+                                <option value="partnership">Business Partnership</option>
+                                <option value="other">Other</option>
+                            </select>
+                            <span class="form-error"></span>
+                        </div>
+
+                        <div class="form-group">
+                            <label class="form-label" for="message">Your Message *</label>
+                            <textarea id="message" name="message" class="form-textarea"
+                                placeholder="Write your message here..." rows="5" required></textarea>
+                            <span class="form-error"></span>
+                        </div>
+
+                        <button type="submit" class="btn btn-primary btn-lg" style="width: 100%;">
+                            <span>📤</span> Send Message
+                        </button>
+                    </form>
+                </div>
+
+                <!-- Contact Information -->
+                <div style="display: flex; flex-direction: column; gap: var(--space-xl);">
+
+                    <!-- Quick Contact Cards -->
+                    <div class="card" style="text-align: center; padding: var(--space-2xl);">
+                        <div style="font-size: 3rem; margin-bottom: var(--space-md);">📞</div>
+                        <h4 style="margin-bottom: var(--space-sm);">Call Us</h4>
+                        <p style="margin-bottom: var(--space-md);">Available 9 AM - 9 PM IST</p>
+                        <a href="tel:+919876543210" class="btn btn-primary" style="width: 100%;">
+                            +91 98765 43210
+                        </a>
+                    </div>
+
+                    <div class="card" style="text-align: center; padding: var(--space-2xl);">
+                        <div style="font-size: 3rem; margin-bottom: var(--space-md);">💬</div>
+                        <h4 style="margin-bottom: var(--space-sm);">WhatsApp</h4>
+                        <p style="margin-bottom: var(--space-md);">Quick responses guaranteed</p>
+                        <a href="https://wa.me/919876543210" target="_blank" class="btn btn-whatsapp"
+                            style="width: 100%;">
+                            Chat Now
+                        </a>
+                    </div>
+
+                    <div class="card" style="text-align: center; padding: var(--space-2xl);">
+                        <div style="font-size: 3rem; margin-bottom: var(--space-md);">✉️</div>
+                        <h4 style="margin-bottom: var(--space-sm);">Email Support</h4>
+                        <p style="margin-bottom: var(--space-md);">We respond within 24 hours</p>
+                        <a href="mailto:contact@skptravel.com" class="btn btn-secondary" style="width: 100%;">
+                            contact@skptravel.com
+                        </a>
+                    </div>
+
+                    <!-- Office Info -->
+                    <div class="card" style="padding: var(--space-2xl);">
+                        <h4 style="margin-bottom: var(--space-lg);">📍 Our Office</h4>
+                        <div style="display: flex; flex-direction: column; gap: var(--space-md);">
+                            <p style="display: flex; align-items: start; gap: var(--space-md); margin: 0;">
+                                <span style="font-size: var(--text-xl);">🏢</span>
+                                <span>
+                                    <strong>SKP Travel Headquarters</strong><br>
+                                    123 Travel Street, Suite 456<br>
+                                    Andheri West, Mumbai<br>
+                                    Maharashtra 400053, India
+                                </span>
+                            </p>
+                            <p style="display: flex; align-items: center; gap: var(--space-md); margin: 0;">
+                                <span style="font-size: var(--text-xl);">⏰</span>
+                                <span>
+                                    <strong>Business Hours</strong><br>
+                                    Mon - Sat: 9:00 AM - 9:00 PM<br>
+                                    Sunday: 10:00 AM - 6:00 PM
+                                </span>
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Map Section (Placeholder) -->
+            <div class="card" style="margin-top: var(--space-3xl); padding: 0; overflow: hidden;">
+                <div
+                    style="position: relative; height: 300px; background: linear-gradient(135deg, var(--primary-100), var(--primary-200));">
+                    <div
+                        style="position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; flex-direction: column; text-align: center;">
+                        <div style="font-size: 4rem; margin-bottom: var(--space-md);">🗺️</div>
+                        <h3>Find Us on the Map</h3>
+                        <p style="max-width: 400px; margin-bottom: var(--space-lg);">
+                            Interactive map integration available. Connect your Google Maps API to display location.
+                        </p>
+                        <a href="https://maps.google.com/?q=Mumbai,India" target="_blank" class="btn btn-primary">
+                            Open in Google Maps
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- FAQ Section -->
+            <div style="margin-top: var(--space-3xl);">
+                <div class="section-header">
+                    <h2>Frequently Asked <span class="text-gradient">Questions</span></h2>
+                </div>
+
+                <div class="grid"
+                    style="grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: var(--space-lg);">
+                    <div class="card">
+                        <h4 style="margin-bottom: var(--space-sm);">❓ How do I book a trip?</h4>
+                        <p style="margin: 0;">Visit our <a href="book.html">Book Now</a> page, select your preferred
+                            date from the calendar, fill in your details, and submit. We'll confirm via WhatsApp!</p>
+                    </div>
+
+                    <div class="card">
+                        <h4 style="margin-bottom: var(--space-sm);">❓ What payment methods do you accept?</h4>
+                        <p style="margin: 0;">We accept UPI, bank transfers, credit/debit cards, and cash. Payment
+                            details are shared after booking confirmation.</p>
+                    </div>
+
+                    <div class="card">
+                        <h4 style="margin-bottom: var(--space-sm);">❓ Can I cancel or reschedule?</h4>
+                        <p style="margin: 0;">Yes! Contact us at least 48 hours before your travel date for free
+                            rescheduling. Cancellation policies vary by package.</p>
+                    </div>
+
+                    <div class="card">
+                        <h4 style="margin-bottom: var(--space-sm);">❓ Do you offer group discounts?</h4>
+                        <p style="margin: 0;">Absolutely! Groups of 5+ get special discounts. Contact us for custom
+                            group package pricing.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer" style="margin-top: var(--space-3xl);">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-brand">
+                    <a href="index.html" class="logo">
+                        <div class="logo-icon">✈️</div>
+                        <span>SKP Travel</span>
+                    </a>
+                    <p>Your trusted partner for smart, AI-powered travel booking. Making journeys memorable since 2020.
+                    </p>
+                </div>
+
+                <div>
+                    <h4 class="footer-title">Quick Links</h4>
+                    <div class="footer-links">
+                        <a href="index.html">Home</a>
+                        <a href="book.html">Book Now</a>
+                        <a href="ai-assistant.html">AI Assistant</a>
+                        <a href="contact.html">Contact Us</a>
+                    </div>
+                </div>
+
+                <div>
+                    <h4 class="footer-title">Services</h4>
+                    <div class="footer-links">
+                        <a href="#">Domestic Travel</a>
+                        <a href="#">International Tours</a>
+                        <a href="#">Group Bookings</a>
+                        <a href="#">Corporate Travel</a>
+                    </div>
+                </div>
+
+                <div>
+                    <h4 class="footer-title">Contact Info</h4>
+                    <div class="footer-contact">
+                        <p><span>📞</span> +91 98765 43210</p>
+                        <p><span>💬</span> WhatsApp Available</p>
+                        <p><span>✉️</span> contact@skptravel.com</p>
+                        <p><span>📍</span> Mumbai, India</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="footer-bottom">
+                <p>&copy; 2026 SKP Travel. All rights reserved.</p>
+                <div class="social-links">
+                    <a href="#" aria-label="Facebook">📘</a>
+                    <a href="#" aria-label="Instagram">📸</a>
+                    <a href="#" aria-label="Twitter">🐦</a>
+                    <a href="#" aria-label="YouTube">▶️</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script src="utils.js"></script>
+    <script>
+        // Contact Form Handler
+        const contactForm = document.getElementById('contactForm');
+
+        contactForm.addEventListener('submit', async (e) => {
+            e.preventDefault();
+
+            // Validate form
+            const isValid = SKP.FormValidator.validateForm(contactForm, {
+                name: ['required'],
+                email: ['required', 'email'],
+                subject: ['required'],
+                message: ['required']
+            });
+
+            if (!isValid) {
+                SKP.Toast.error('Validation Error', 'Please fill in all required fields.');
+                return;
+            }
+
+            // Show loading
+            const submitBtn = contactForm.querySelector('button[type="submit"]');
+            const originalText = submitBtn.innerHTML;
+            submitBtn.disabled = true;
+            submitBtn.innerHTML = '<span class="loader" style="width: 20px; height: 20px; border-width: 2px;"></span> Sending...';
+
+            // Simulate API call
+            await new Promise(resolve => setTimeout(resolve, 1500));
+
+            // Reset form
+            contactForm.reset();
+            submitBtn.disabled = false;
+            submitBtn.innerHTML = originalText;
+
+            // Show success message
+            SKP.Toast.success('Message Sent!', 'Thank you for contacting us. We\'ll respond within 24 hours.');
+        });
+
+        // Click-to-call tracking (placeholder for analytics)
+        document.querySelectorAll('a[href^="tel:"]').forEach(link => {
+            link.addEventListener('click', () => {
+                console.log('Phone call initiated:', link.href);
+                // Add analytics tracking here
+            });
+        });
+
+        // WhatsApp tracking (placeholder for analytics)
+        document.querySelectorAll('a[href*="wa.me"]').forEach(link => {
+            link.addEventListener('click', () => {
+                console.log('WhatsApp chat initiated:', link.href);
+                // Add analytics tracking here
+            });
+        });
+    </script>
+</body>
+
+</html>

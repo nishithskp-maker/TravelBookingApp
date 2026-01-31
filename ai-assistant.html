@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description"
+        content="Chat with SKP Travel's AI Assistant. Get instant answers about available dates, destinations, pricing, and booking guidance.">
+    <title>AI Assistant - SKP Travel</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="icon"
+        href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>✈️</text></svg>">
+</head>
+
+<body>
+    <!-- Loader -->
+    <div class="loader-overlay">
+        <div class="loader"></div>
+    </div>
+
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="container">
+            <a href="index.html" class="logo">
+                <div class="logo-icon">✈️</div>
+                <span>SKP Travel</span>
+            </a>
+
+            <div class="nav-links">
+                <a href="index.html">Home</a>
+                <a href="book.html">Book Now</a>
+                <a href="ai-assistant.html" class="active">AI Assistant</a>
+                <a href="dashboard.html">Dashboard</a>
+                <a href="contact.html">Contact</a>
+            </div>
+
+            <div class="nav-actions">
+                <button class="theme-toggle" aria-label="Toggle dark mode"></button>
+            </div>
+
+            <button class="mobile-menu-btn" aria-label="Toggle menu">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main style="padding-top: 100px; min-height: 100vh; padding-bottom: var(--space-2xl);">
+        <div class="container">
+            <div class="grid" style="grid-template-columns: 1fr 350px; gap: var(--space-2xl); align-items: start;">
+
+                <!-- Chat Container -->
+                <div class="chat-container" id="chatContainer">
+                    <div class="chat-header">
+                        <div class="chat-avatar">🤖</div>
+                        <div class="chat-info">
+                            <h4>SKP Travel AI</h4>
+                            <span id="chatStatus">● Online - Ready to help</span>
+                        </div>
+                    </div>
+
+                    <div class="chat-messages" id="chatMessages">
+                        <!-- Welcome message -->
+                        <div class="chat-message bot">
+                            👋 Welcome to SKP Travel AI Assistant! I'm here to help you with:
+                            <br><br>
+                            • 📅 Available travel dates<br>
+                            • 📍 Destination information<br>
+                            • 💰 Pricing and packages<br>
+                            • 📝 Booking process guidance
+                            <br><br>
+                            How can I assist you today?
+                        </div>
+                    </div>
+
+                    <div class="chat-input-container">
+                        <input type="text" class="chat-input" id="chatInput" placeholder="Type your message here..."
+                            autocomplete="off">
+                        <button class="chat-send-btn" id="sendBtn" aria-label="Send message">
+                            ➤
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Quick Actions Sidebar -->
+                <div style="display: flex; flex-direction: column; gap: var(--space-lg);">
+                    <div class="card">
+                        <h4 style="margin-bottom: var(--space-md);">💡 Quick Questions</h4>
+                        <div style="display: flex; flex-direction: column; gap: var(--space-sm);">
+                            <button class="quick-question btn btn-secondary btn-sm"
+                                data-question="What dates are available for February?">
+                                📅 Available dates in February
+                            </button>
+                            <button class="quick-question btn btn-secondary btn-sm"
+                                data-question="Tell me about Goa packages">
+                                🏖️ Goa packages
+                            </button>
+                            <button class="quick-question btn btn-secondary btn-sm"
+                                data-question="What are the prices?">
+                                💰 Pricing information
+                            </button>
+                            <button class="quick-question btn btn-secondary btn-sm"
+                                data-question="How do I book a trip?">
+                                📝 How to book
+                            </button>
+                            <button class="quick-question btn btn-secondary btn-sm"
+                                data-question="What destinations do you offer?">
+                                📍 All destinations
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="card">
+                        <h4 style="margin-bottom: var(--space-md);">📞 Need Human Help?</h4>
+                        <p style="font-size: var(--text-sm); margin-bottom: var(--space-md);">
+                            Our team is available to assist you directly.
+                        </p>
+                        <div style="display: flex; flex-direction: column; gap: var(--space-sm);">
+                            <a href="https://wa.me/919876543210" target="_blank" class="btn btn-whatsapp btn-sm">
+                                💬 Chat on WhatsApp
+                            </a>
+                            <a href="tel:+919876543210" class="btn btn-secondary btn-sm">
+                                📞 Call Us
+                            </a>
+                        </div>
+                    </div>
+
+                    <div class="card"
+                        style="background: linear-gradient(135deg, var(--primary-500), var(--primary-700)); color: white;">
+                        <h4 style="margin-bottom: var(--space-sm); color: white;">🎯 Ready to Book?</h4>
+                        <p style="font-size: var(--text-sm); margin-bottom: var(--space-md); opacity: 0.9;">
+                            Check availability and book your dream trip now!
+                        </p>
+                        <a href="book.html" class="btn"
+                            style="background: white; color: var(--primary-700); width: 100%;">
+                            Book Now →
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-bottom">
+                <p>&copy; 2026 SKP Travel. All rights reserved.</p>
+                <div class="social-links">
+                    <a href="#" aria-label="Facebook">📘</a>
+                    <a href="#" aria-label="Instagram">📸</a>
+                    <a href="#" aria-label="Twitter">🐦</a>
+                    <a href="#" aria-label="WhatsApp">💬</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script src="utils.js"></script>
+    <script>
+        // AI Assistant Configuration
+        const AI_RESPONSES = {
+            greetings: {
+                patterns: ['hello', 'hi', 'hey', 'good morning', 'good afternoon', 'good evening'],
+                responses: [
+                    "Hello! 👋 Welcome to SKP Travel. How can I help you plan your perfect trip today?",
+                    "Hi there! 🌟 Ready to explore amazing destinations? What would you like to know?",
+                    "Hey! Great to see you! Are you looking for travel dates, destinations, or pricing info?"
+                ]
+            },
+
+            availability: {
+                patterns: ['available', 'dates', 'when', 'february', 'march', 'april', 'book date', 'open dates'],
+                responses: [
+                    "📅 Great question! Here's our current availability:\n\n• February 2026: Most dates available except 10th, 11th, 15th, 20th\n• March 2026: Wide availability, book now for best slots!\n• April 2026: Peak season - limited slots remaining\n\nWould you like to check our calendar for specific dates? Visit our <a href='book.html'>Book Now</a> page!",
+                    "📆 Looking for specific dates? Here's what's open:\n\n✅ February: 1-9, 12-14, 16-19, 21-28\n✅ March: Almost fully available\n✅ April onwards: Open for booking\n\nI recommend booking early for popular destinations!"
+                ]
+            },
+
+            destinations: {
+                patterns: ['destination', 'where', 'location', 'place', 'travel', 'visit', 'goa', 'kerala', 'kashmir', 'rajasthan', 'himachal', 'andaman'],
+                responses: [
+                    "🗺️ We offer amazing travel packages to:\n\n🏖️ <b>Goa</b> - Beaches & nightlife\n🌴 <b>Kerala</b> - Backwaters & nature\n🏔️ <b>Kashmir</b> - Paradise on Earth\n🏰 <b>Rajasthan</b> - Royal heritage\n❄️ <b>Himachal</b> - Mountain adventures\n🏝️ <b>Andaman</b> - Island paradise\n🏔️ <b>Uttarakhand</b> - Spiritual retreats\n🏔️ <b>Sikkim</b> - Hidden gem\n\nWhich destination interests you?",
+                    "✈️ Popular destinations we cover:\n\n🔥 <b>Trending Now:</b> Goa, Kerala, Himachal\n💎 <b>Premium:</b> Kashmir, Andaman\n🎯 <b>Best Value:</b> Rajasthan, Uttarakhand\n\nWant details about a specific destination?"
+                ]
+            },
+
+            pricing: {
+                patterns: ['price', 'cost', 'how much', 'rate', 'package', 'budget', 'expensive', 'cheap', 'affordable'],
+                responses: [
+                    "💰 Our pricing is very competitive! Here's an overview:\n\n<b>Budget Packages:</b> ₹8,000 - ₹15,000/person\n• Goa, Rajasthan, Uttarakhand\n\n<b>Standard Packages:</b> ₹15,000 - ₹30,000/person\n• Kerala, Himachal, Sikkim\n\n<b>Premium Packages:</b> ₹30,000 - ₹50,000/person\n• Kashmir, Andaman, International\n\n*Prices include accommodation, travel, and meals. Want a custom quote?",
+                    "💵 Great question about pricing!\n\n✨ All our packages include:\n• Premium accommodation\n• Transport & transfers\n• Meals (as per package)\n• Sightseeing tours\n• 24/7 support\n\nPrices start from ₹8,000/person. For exact quotes, please share your preferred destination and dates!"
+                ]
+            },
+
+            booking: {
+                patterns: ['book', 'reserve', 'how to', 'process', 'steps', 'booking process'],
+                responses: [
+                    "📝 Booking with us is super easy! Here's how:\n\n<b>Step 1:</b> Visit our <a href='book.html'>Book Now</a> page\n<b>Step 2:</b> Select your preferred date from the calendar\n<b>Step 3:</b> Fill in your details\n<b>Step 4:</b> Submit your request\n<b>Step 5:</b> Get confirmation on WhatsApp!\n\nThe whole process takes just 2 minutes. Ready to book?",
+                    "🎯 Here's our simple booking process:\n\n1️⃣ Check availability on our calendar\n2️⃣ Choose your destination & date\n3️⃣ Submit booking request\n4️⃣ Owner reviews & confirms\n5️⃣ Receive WhatsApp confirmation\n6️⃣ Pack your bags! ✈️\n\nShall I take you to the <a href='book.html'>booking page</a>?"
+                ]
+            },
+
+            contact: {
+                patterns: ['contact', 'phone', 'call', 'whatsapp', 'email', 'talk', 'reach', 'support'],
+                responses: [
+                    "📞 Here's how to reach us:\n\n📱 <b>Phone:</b> +91 98765 43210\n💬 <b>WhatsApp:</b> +91 98765 43210\n✉️ <b>Email:</b> contact@skptravel.com\n\n⏰ Available: 9 AM - 9 PM IST\n\nOr visit our <a href='contact.html'>Contact page</a> for more options!"
+                ]
+            },
+
+            thanks: {
+                patterns: ['thank', 'thanks', 'appreciate', 'helpful', 'great'],
+                responses: [
+                    "You're welcome! 😊 Happy to help. Is there anything else you'd like to know?",
+                    "My pleasure! 🌟 Feel free to ask if you have more questions. Have a great day!",
+                    "Glad I could assist! ✨ Don't hesitate to reach out if you need more help. Safe travels!"
+                ]
+            },
+
+            fallback: [
+                "I'm not sure I understand. Could you try rephrasing that? 🤔\n\nYou can ask me about:\n• Available dates\n• Destinations\n• Pricing\n• Booking process",
+                "Hmm, I didn't quite get that. Try asking about:\n📅 Dates\n📍 Destinations\n💰 Prices\n📝 How to book\n\nOr click one of the quick question buttons!",
+                "I'm still learning! 🤖 For complex queries, please contact our team on WhatsApp: +91 98765 43210"
+            ]
+        };
+
+        // DOM Elements
+        const chatMessages = document.getElementById('chatMessages');
+        const chatInput = document.getElementById('chatInput');
+        const sendBtn = document.getElementById('sendBtn');
+
+        // Add message to chat
+        function addMessage(content, isBot = false) {
+            const messageDiv = document.createElement('div');
+            messageDiv.className = `chat-message ${isBot ? 'bot' : 'user'}`;
+            messageDiv.innerHTML = content;
+            chatMessages.appendChild(messageDiv);
+            chatMessages.scrollTop = chatMessages.scrollHeight;
+        }
+
+        // Show typing indicator
+        function showTyping() {
+            const typingDiv = document.createElement('div');
+            typingDiv.className = 'typing-indicator';
+            typingDiv.id = 'typingIndicator';
+            typingDiv.innerHTML = '<span></span><span></span><span></span>';
+            chatMessages.appendChild(typingDiv);
+            chatMessages.scrollTop = chatMessages.scrollHeight;
+        }
+
+        // Remove typing indicator
+        function hideTyping() {
+            const typing = document.getElementById('typingIndicator');
+            if (typing) typing.remove();
+        }
+
+        // Get AI response
+        function getAIResponse(message) {
+            const lowerMessage = message.toLowerCase();
+
+            // Check each category
+            for (const [category, data] of Object.entries(AI_RESPONSES)) {
+                if (category === 'fallback') continue;
+
+                for (const pattern of data.patterns) {
+                    if (lowerMessage.includes(pattern)) {
+                        const responses = data.responses;
+                        return responses[Math.floor(Math.random() * responses.length)];
+                    }
+                }
+            }
+
+            // Fallback response
+            const fallbacks = AI_RESPONSES.fallback;
+            return fallbacks[Math.floor(Math.random() * fallbacks.length)];
+        }
+
+        // Send message
+        async function sendMessage() {
+            const message = chatInput.value.trim();
+            if (!message) return;
+
+            // Add user message
+            addMessage(message, false);
+            chatInput.value = '';
+
+            // Show typing
+            showTyping();
+
+            // Simulate AI thinking
+            await new Promise(resolve => setTimeout(resolve, 1000 + Math.random() * 1000));
+
+            // Hide typing and show response
+            hideTyping();
+            const response = getAIResponse(message);
+            addMessage(response, true);
+        }
+
+        // Event Listeners
+        sendBtn.addEventListener('click', sendMessage);
+
+        chatInput.addEventListener('keypress', (e) => {
+            if (e.key === 'Enter') sendMessage();
+        });
+
+        // Quick questions
+        document.querySelectorAll('.quick-question').forEach(btn => {
+            btn.addEventListener('click', () => {
+                chatInput.value = btn.dataset.question;
+                sendMessage();
+            });
+        });
+
+        // Auto-resize for mobile
+        function handleResize() {
+            if (window.innerWidth < 768) {
+                document.querySelector('.grid').style.gridTemplateColumns = '1fr';
+            } else {
+                document.querySelector('.grid').style.gridTemplateColumns = '1fr 350px';
+            }
+        }
+
+        window.addEventListener('resize', handleResize);
+        handleResize();
+    </script>
+</body>
+
+</html>
